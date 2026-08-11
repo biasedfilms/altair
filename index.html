@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ALTAIR</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="app">
+
+        <header class="header">
+            <h1>ALTAIR</h1>
+            <p>Generative Stellar Visualization</p>
+            <span id="generationStatus">READY</span>
+        </header>
+
+        <!-- Interaction controls -->
+        <aside class="settings">
+
+            <div class="settings-title">
+                PARAMETERS
+            </div>
+
+            <label>
+                <span>Size</span>
+                <input
+                    id="sizeControl"
+                    type="range"
+                    min="0.7"
+                    max="1.4"
+                    step="0.01"
+                    value="1"
+                >
+            </label>
+
+            <label>
+                <span>Density</span>
+                <input
+                    id="densityControl"
+                    type="range"
+                    min="100"
+                    max="1200"
+                    step="50"
+                    value="500"
+                >
+            </label>
+
+            <label>
+                <span>Brightness</span>
+                <input
+                    id="brightnessControl"
+                    type="range"
+                    min="0.4"
+                    max="1.5"
+                    step="0.01"
+                    value="1"
+                >
+            </label>
+
+            <label>
+                <span>Particle</span>
+                <input
+                    id="particleSizeControl"
+                    type="range"
+                    min="0.5"
+                    max="2"
+                    step="0.05"
+                    value="1"
+                >
+            </label>
+
+            <label>
+                <span>Rotation</span>
+                <input
+                    id="rotationControl"
+                    type="range"
+                    min="0"
+                    max="1"
+                    step="0.01"
+                    value="0.25"
+                >
+            </label>
+
+        </aside>
+
+        <section class="controls">
+
+            <input
+                id="textInput"
+                type="text"
+                placeholder="Enter something..."
+                autocomplete="off"
+            >
+
+            <select id="representationMode">
+                <option value="characters">Characters</option>
+                <option value="binary">Binary</option>
+                <option value="hybrid" selected>Hybrid</option>
+            </select>
+
+            <button id="generateButton" type="button">
+                Generate
+            </button>
+
+            <button id="resetButton" type="button">
+                Reset
+            </button>
+
+        </section>
+
+        <section class="canvas-container">
+            <canvas id="starCanvas"></canvas>
+        </section>
+
+    </main>
+
+    <script src="js/main.js"></script>
+
+</body>
+</html>
