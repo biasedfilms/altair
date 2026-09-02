@@ -13,21 +13,33 @@
 
     <main class="app">
 
+        <div class="liquid-background" aria-hidden="true">
+            <span class="liquid-orb liquid-orb-one"></span>
+            <span class="liquid-orb liquid-orb-two"></span>
+            <span class="liquid-orb liquid-orb-three"></span>
+            <span class="orbital-grid"></span>
+        </div>
+
         <header class="header">
-            <h1>ALTAIR</h1>
-            <p>Generative Stellar Visualization</p>
-            <span id="generationStatus">READY</span>
+            <div class="brand-mark" aria-hidden="true"><span></span></div>
+            <div class="brand-copy">
+                <p class="eyebrow">Generative observatory</p>
+                <h1>ALTAIR</h1>
+                <p>Text-to-stellar visualization</p>
+                <span class="status-chip"><i></i><span id="generationStatus" aria-live="polite">Ready</span></span>
+            </div>
         </header>
 
         <!-- Interaction controls -->
         <aside class="settings">
 
-            <div class="settings-title">
-                PARAMETERS
+            <div class="settings-heading">
+                <div class="settings-title">Star controls</div>
+                <span class="live-indicator"><i></i> Real-time</span>
             </div>
 
-            <label>
-                <span>Size</span>
+            <label class="control-row">
+                <span>Size <output data-readout="sizeControl">1.00×</output></span>
                 <input
                     id="sizeControl"
                     type="range"
@@ -38,8 +50,8 @@
                 >
             </label>
 
-            <label>
-                <span>Density</span>
+            <label class="control-row">
+                <span>Density <output data-readout="densityControl">500</output></span>
                 <input
                     id="densityControl"
                     type="range"
@@ -50,8 +62,8 @@
                 >
             </label>
 
-            <label>
-                <span>Brightness</span>
+            <label class="control-row">
+                <span>Brightness <output data-readout="brightnessControl">1.00×</output></span>
                 <input
                     id="brightnessControl"
                     type="range"
@@ -62,8 +74,8 @@
                 >
             </label>
 
-            <label>
-                <span>Particle</span>
+            <label class="control-row">
+                <span>Particle <output data-readout="particleSizeControl">1.00×</output></span>
                 <input
                     id="particleSizeControl"
                     type="range"
@@ -74,8 +86,8 @@
                 >
             </label>
 
-            <label>
-                <span>Rotation</span>
+            <label class="control-row">
+                <span>Rotation <output data-readout="rotationControl">25%</output></span>
                 <input
                     id="rotationControl"
                     type="range"
@@ -88,7 +100,7 @@
 
         </aside>
 
-        <section class="controls">
+        <section class="controls" aria-label="Generation controls">
 
             <input
                 id="textInput"
@@ -104,7 +116,7 @@
             </select>
 
             <button id="generateButton" type="button">
-                Generate
+                <span>Generate</span>
             </button>
 
             <button id="resetButton" type="button">
@@ -116,6 +128,11 @@
         <section class="canvas-container">
             <canvas id="starCanvas"></canvas>
         </section>
+
+        <div class="canvas-note" aria-hidden="true">
+            <span class="canvas-note-icon">⌁</span>
+            Drag to orbit <b>·</b> Scroll to zoom <b>·</b> Space to pause
+        </div>
 
     </main>
 
