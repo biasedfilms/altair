@@ -2,86 +2,173 @@
 
 ### Generative Stellar Visualization
 
-> **A word becomes a star.**
+**A word becomes a star.**
 
-ALTAIR is a generative-art web application that transforms user-provided text into a unique animated stellar visualization. Characters and binary data derived from the input become the material and data that drive the generated star's geometry, color, motion, and visual identity.
+[**→ Open ALTAIR**](https://altair-mikael.vercel.app/)
 
-## Pre-release Status
+ALTAIR is a generative web experience that turns text into a unique animated stellar visualization.
 
-**Current version:** `v0.9.3-pre.1`
+Instead of simply displaying the text, ALTAIR uses the characters, character codes, and binary data from the input to influence how the star is built — including its particle arrangement, color, motion, and overall appearance.
 
-ALTAIR is currently in active development. This repository represents a functional pre-release checkpoint of the core visualization engine, not the final v1.0 portfolio release.
-
-The current build already includes the major foundations of the project: deterministic generation, spherical particle geometry, input-driven color, procedural surface motion, glow, binary/hybrid representation, generation animation, interaction, and an optimized Canvas renderer.
+---
 
 ## Features
 
-- Text-driven generative particle system
-- Deterministic hashing and seeded randomness
+- Text-driven generative star creation
+- Deterministic generation from user input
 - Spherical 3D-style particle geometry
 - Input-driven stellar color spectra
-- Procedural surface turbulence and brightness variation
-- Core glow and stellar corona
+- Procedural surface movement and brightness variation
+- Stellar glow and corona
 - Background starfield
 - Character, Binary, and Hybrid representation modes
 - Animated star formation
 - Mouse parallax
-- Drag-to-rotate interaction
-- Scroll zoom
+- Touch and drag interaction
+- Scroll and touch zoom
 - Space-to-pause
-- Adjustable size, density, brightness, particle size, and rotation
-- Cached glyph rendering for lower per-frame rendering cost
+- Adjustable star size
+- Adjustable particle density
+- Adjustable brightness
+- Adjustable particle size
+- Adjustable rotation speed
+- Responsive desktop, tablet, and mobile layouts
+- Mobile controls drawer
+- Cached glyph rendering
 - Offscreen background rendering
+
+---
 
 ## How It Works
 
-The core ALTAIR pipeline is:
+ALTAIR starts by analyzing the text entered by the user.
+
+Each character contributes data such as:
+
+```text
+Character
+Character Code
+Frequency
+Binary Representation
+```
+
+That data is turned into a deterministic seed which drives the generation process.
+
+At a high level:
 
 ```text
 User Input
-    ↓
-Text Analyzer
-    ↓
-Characters + Character Codes + Frequency + Binary
-    ↓
+    │
+    ▼
+Text Analysis
+    │
+    ▼
+Characters + Codes + Binary
+    │
+    ▼
 Deterministic Seed
-    ↓
-Particle Generator
-    ↓
+    │
+    ▼
+Particle Generation
+    │
+    ▼
 Spherical Geometry
-    ↓
-Spectrum / Color Engine
-    ↓
+    │
+    ▼
+Color / Spectrum
+    │
+    ▼
 Surface Motion
-    ↓
+    │
+    ▼
 Glow + Corona
-    ↓
-Character / Binary / Hybrid Rendering
-    ↓
+    │
+    ▼
 Generated Star
 ```
 
-The project's central idea is that the input is not simply displayed inside a star. The input becomes part of the material and data from which the star is constructed.
+The same input produces the same underlying star identity, while its animation and interaction keep the result alive.
+
+---
+
+## Representation Modes
+
+ALTAIR can represent the input in three different ways.
+
+### Characters
+
+Particles are rendered using characters taken directly from the input.
+
+### Binary
+
+Particles use the binary representation of each character's code.
+
+### Hybrid
+
+Characters and binary values are combined to produce a mixed representation.
+
+---
+
+## Interaction
+
+ALTAIR is designed to be explored rather than simply viewed.
+
+- **Drag** to orbit around the star
+- **Scroll** or use touch gestures to zoom
+- **Space** to pause the animation
+- Adjust the star controls in real time
+
+The interface is responsive, so the same experience is available across desktop and mobile devices.
+
+---
 
 ## Technology
 
-- HTML5
-- CSS3
-- Vanilla JavaScript
-- Canvas 2D API
+| Technology | Purpose |
+|---|---|
+| HTML5 | Application structure |
+| CSS3 | Interface, responsive layout, and visual effects |
+| Vanilla JavaScript | Generation logic, animation, interaction, and rendering |
+| Canvas 2D API | Stellar visualization and particle rendering |
 
-ALTAIR does not require a frontend framework or external runtime dependency.
+No frontend framework or external runtime dependency is required.
 
-## Running Locally
+---
 
-Clone the repository and open the project directory:
+## Project Structure
 
-```bash
-git clone https://github.com/YOUR-USERNAME/ALTAIR.git
-cd ALTAIR
+```text
+ALTAIR/
+├── assets/
+│   └── favicon.png
+├── js/
+│   └── main.js
+├── index.html
+├── style.css
+├── CHANGELOG.md
+├── RELEASE_NOTES.md
+├── LICENSE
+└── README.md
 ```
 
-For development, serve the directory with a simple local HTTP server. For example, with Python:
+---
+
+## Local Development
+
+ALTAIR is a static website and does not require a build process.
+
+### Clone the repository
+
+```bash
+git clone https://github.com/biasedfilms/altair.git
+cd altair
+```
+
+### Run locally
+
+You can open `index.html` directly in a modern browser, or use a simple local server.
+
+For example:
 
 ```bash
 python3 -m http.server 8000
@@ -93,66 +180,38 @@ Then open:
 http://localhost:8000
 ```
 
-You can also open `index.html` directly in a modern browser, although a local server is recommended for development.
+VS Code Live Server can also be used during development.
 
-## Project Structure
+---
 
-```text
-ALTAIR/
-├── index.html
-├── style.css
-├── js/
-│   └── main.js
-├── docs/
-│   ├── ALTAIR Development Progress.docx
-│   ├── DEVELOPMENT_STATUS.md
-│   └── Project ALTAIR Development Roadmap.docx
-├── CHANGELOG.md
-├── RELEASE_NOTES.md
-├── GITHUB_SETUP.md
-├── LICENSE
-└── README.md
-```
+## Deployment
 
-## Development Progress
+ALTAIR can be deployed as a static site through services such as Vercel or GitHub Pages.
 
-| Version | Milestone | Status |
-|---|---|---|
-| v0.1 | Prototype | ✅ Complete |
-| v0.2 | Stellar Shape | ✅ Complete |
-| v0.3 | Text → Particles | ✅ Complete |
-| v0.4 | Deterministic Identity | ✅ Complete |
-| v0.5 | Spherical Geometry | ✅ Complete |
-| v0.6 | Color Engine | ✅ Complete |
-| v0.7 | Stellar Surface | ✅ Complete |
-| v0.8 | Glow + Generation | ✅ Complete |
-| v0.9 | Interaction | ✅ Complete |
-| v0.9.3 | Optimized Renderer | ✅ Complete |
-| v1.0 | Portfolio Release | ⏳ Planned |
+The live version is available here:
 
-## Current Checkpoint
+[**Open ALTAIR →**](https://altair-mikael.vercel.app/)
 
-The current pre-release checkpoint is stable enough to preserve as a development snapshot and continue from later.
+No backend is required.
 
-### Next priorities
+---
 
-1. Benchmark performance at 500, 1,000, and 5,000 particles.
-2. Optimize further only where profiling shows a real bottleneck.
-3. Refine the responsive interface and presentation.
-4. Add generated-object metadata.
-5. Complete the final visual identity and portfolio polish.
-6. Prepare the v1.0 release.
+## Project Status
 
-## Repository Status
+**Version 1.0 — Official Release**
 
-This repository is intentionally published as a **pre-release**. Features, rendering behavior, visual design, and internal architecture may continue to change before v1.0.
+ALTAIR started as a small experiment in turning text into a visual object and grew into a complete interactive generative-art experience.
 
-For the current release notes, see [`RELEASE_NOTES.md`](RELEASE_NOTES.md).
+The core visualization engine, interaction system, responsive interface, and rendering pipeline are now part of the official release.
 
-For the longer development roadmap, see [`docs/Project ALTAIR Development Roadmap.docx`](docs/Project%20ALTAIR%20Development%20Roadmap.docx).
+---
 
-## License
+## Author
 
-ALTAIR is released under the MIT License. See [`LICENSE`](LICENSE) for the full license text.
+**Mikael Kalesaran**
 
-Copyright © 2026 Mikael Kalesaran.
+© 2026 Mikael Kalesaran. All rights reserved.
+
+---
+
+Built as a personal project exploring generative art, creative coding, interaction design, and what happens when text becomes a visual object.
