@@ -153,49 +153,6 @@ ALTAIR/
 
 ---
 
-## Local Development
-
-ALTAIR is a static website and does not require a build process.
-
-### Clone the repository
-
-```bash
-git clone https://github.com/biasedfilms/altair.git
-cd altair
-```
-
-### Run locally
-
-You can open `index.html` directly in a modern browser, or use a simple local server.
-
-For example:
-
-```bash
-python3 -m http.server 8000
-```
-
-Then open:
-
-```text
-http://localhost:8000
-```
-
-VS Code Live Server can also be used during development.
-
----
-
-## Deployment
-
-ALTAIR can be deployed as a static site through services such as Vercel or GitHub Pages.
-
-The live version is available here:
-
-[**Open ALTAIR →**](https://altair-mikael.vercel.app/)
-
-No backend is required.
-
----
-
 ## Project Status
 
 **Version 1.0 — Official Release**
@@ -206,12 +163,15 @@ The core visualization engine, interaction system, responsive interface, and ren
 
 ---
 
+Built as a personal project exploring generative art, creative coding, interaction design, and what happens when text becomes a visual object.
+
+---
+
+## License
+
+MIT LICENSE
+
 ## Author
 
 **Mikael Kalesaran**
 
-© 2026 Mikael Kalesaran. All rights reserved.
-
----
-
-Built as a personal project exploring generative art, creative coding, interaction design, and what happens when text becomes a visual object.
